@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>WattWise — Energy Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div id="auth" class="auth-wrap">
+        <div class="auth-card">
+            <div class="brand"><span class="brand-icon">ϟ</span><span>WattWise</span></div>
+            <h1 id="authTitle">Welcome back</h1>
+            <p class="muted" id="authSubtitle">Sign in to your energy dashboard.</p>
+            <form id="authForm">
+                <div id="nameWrap" class="field hidden"><label>Your name</label><input id="authName" placeholder="Name">
+                </div>
+                <div class="field"><label>Email address</label><input id="authEmail" type="email" autocomplete="email"
+                        required placeholder="you@example.com"></div>
+                <div class="field"><label>Password</label>
+                    <div class="password"><input id="authPassword" type="password" autocomplete="current-password"
+                            required placeholder="At least 6 characters"><button type="button" id="togglePass"
+                            class="ghost">Show</button></div>
+                </div><button class="btn primary full" id="authSubmit">Sign in</button>
+            </form>
+            <p class="auth-links"><a href="#" id="forgot">Forgot password?</a> <span id="switchText">New to WattWise? <a
+                        href="#" id="switchAuth">Create account</a></span></p>
+            <div id="authMsg" class="notice hidden"></div>
+        </div>
+    </div>
+    <div id="app" class="layout hidden">
+        <aside class="sidebar">
+            <div class="brand"><span class="brand-icon">ϟ</span><span>WattWise</span></div>
+            <div class="nav-label">WORKSPACE</div>
+            <nav><button class="nav active" data-page="dashboard"><span>◫</span> Overview</button><button class="nav"
+                    data-page="appliances"><span>▦</span> Appliances</button><button class="nav"
+                    data-page="history"><span>◷</span> Usage history</button><button class="nav"
+                    data-page="settings"><span>⚙</span> Settings</button></nav>
+            <div class="sidebar-bottom">
+                <div class="eco">
+                    <div class="eco-icon">🌿</div><strong>Make energy count</strong><small>Small habits make a
+                        difference.</small>
+                </div><button id="logout" class="nav"><span>↪</span> Log out</button>
+            </div>
+        </aside>
+        <main class="main">
+            <header class="topbar"><button id="mobileMenu" class="ghost menu-btn">☰</button>
+                <div>
+                    <div class="eyebrow">YOUR HOME ENERGY</div>
+                    <h2 id="pageTitle">Overview</h2>
+                </div>
+                <div class="top-user">
+                    <div class="avatar">⚡</div><span id="userName">User</span>
+                </div>
+            </header>
+            <div id="pageContent"></div>
+        </main>
+    </div>
+    <div id="toast" class="toast"></div>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
